@@ -127,13 +127,16 @@ INSERT INTO `jogadores` (`nome`, `numero`, `posicao`, `time_id`, `pontos`, `jogo
 ('LUCAS COSTA', 5, 'Libero', 1, 30, 6),
 ('FERNANDA ALVES', 6, 'Ponteira', 1, 38, 6);
 
--- Inserir Partidas (Exemplo)
+-- Inserir Partidas (Com datas futuras - Março 2026)
 INSERT INTO `partidas` (`time1_id`, `time2_id`, `modalidade_id`, `data_hora`, `local`, `placar_time1`, `placar_time2`, `status`) VALUES
-(1, 3, 1, '2026-08-10 08:00:00', 'Quadra 1', 2, 1, 'finalizado'),
-(2, 4, 4, '2026-08-10 09:00:00', 'Ginásio', 3, 2, 'finalizado'),
-(5, 6, 5, '2026-08-10 12:00:00', 'Sala de Aula', 1, 0, 'agendado'),
-(1, 2, 1, '2026-08-11 08:00:00', 'Quadra 1', NULL, NULL, 'agendado'),
-(3, 4, 2, '2026-08-11 09:00:00', 'Quadra 1', NULL, NULL, 'agendado');
+(1, 3, 1, '2026-03-15 08:00:00', 'Quadra 1', NULL, NULL, 'agendado'),
+(2, 4, 4, '2026-03-15 09:00:00', 'Ginásio', NULL, NULL, 'agendado'),
+(5, 6, 5, '2026-03-15 12:00:00', 'Sala de Aula', NULL, NULL, 'agendado'),
+(1, 2, 1, '2026-03-16 08:00:00', 'Quadra 1', NULL, NULL, 'agendado'),
+(3, 4, 2, '2026-03-16 09:00:00', 'Quadra 1', NULL, NULL, 'agendado'),
+(1, 4, 3, '2026-03-17 10:00:00', 'Ginásio', NULL, NULL, 'agendado'),
+(2, 3, 4, '2026-03-17 11:00:00', 'Ginásio', NULL, NULL, 'agendado'),
+(5, 1, 5, '2026-03-18 14:00:00', 'Sala de Aula', NULL, NULL, 'agendado');
 
 -- Inserir Campeões
 INSERT INTO `campeoes` (`posicao`, `time_id`, `pontos`) VALUES

@@ -5,6 +5,9 @@
 
 // Função para sanitizar entrada
 function sanitizar($input) {
+    if ($input === null || $input === '') {
+        return '';
+    }
     return htmlspecialchars(trim($input), ENT_QUOTES, 'UTF-8');
 }
 
@@ -104,10 +107,12 @@ function obterPartidas() {
 function obterProximasPartidas($limite = 3) {
     global $conn;
     $agora = date('Y-m-d H:i:s');
-    $result = $conn->query("SELECT * FROM partidas WHERE data_hora >= '$agora' ORDER BY data_hora ASC LIMIT $limite");
+    $result = $conn->query("SELECT p.*, t1.nome as time1, t2.nome as time2, m.nome as modalidade FROM partidas p LEFT JOIN times t1 ON p.time1_id = t1.id LEFT JOIN times t2 ON p.time2_id = t2.id LEFT JOIN modalidades m ON p.modalidade_id = m.id WHERE p.data_hora >= '$agora' ORDER BY p.data_hora ASC LIMIT $limite");
     $partidas = [];
-    while ($row = $result->fetch_assoc()) {
-        $partidas[] = $row;
+    if ($result && $result->num_rows > 0) {
+        while ($row = $result->fetch_assoc()) {
+            $partidas[] = $row;
+        }
     }
     return $partidas;
 }
