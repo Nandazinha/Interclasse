@@ -1,5 +1,6 @@
 <?php
-session_start();
-session_destroy();
-header('Location: index.html');
-exit;
+require_once 'includes/config.php';
+require_once 'includes/functions.php';
+
+fazerLogout();
+?>
