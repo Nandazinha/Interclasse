@@ -1,10 +1,7 @@
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 - Interclasse ETEC. Todos os direitos reservados.</p>
-        </div>
-    </footer>
+<footer style="text-align:center;padding:20px;background:#111;margin-top:40px;">
+    <p>Interclasse ETEC</p>
+</footer>
 
-    <script src="assets/js/script.js"></script>
 </body>
+
 </html>
